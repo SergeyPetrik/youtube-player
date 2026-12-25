@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>YouTube плеєр</title>
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<header>
+		<span class="logo">YouTube плеєр</span>
+		<nav>
+			<a href="/" class="active">Пошук</a>
+			<a href="/favorites.html">Вподобані</a>
+		</nav>
+		<button id="auth-button" type="button">Вхід / Реєстрація</button>
+	</header>
+	<main>
+		<p id="error" class="error" hidden></p>
+		<form id="search-form" class="search">
+			<input name="q" type="search" placeholder="Введіть пошуковий запит" maxlength="100">
+			<button class="btn-search">Пошук</button>
+		</form>
+		<p id="status"></p>
+		<div id="videos" class="grid"></div>
+	</main>
+	<dialog id="auth-dialog">
+		<form id="auth-form">
+			<h2>Вхід або реєстрація</h2>
+			<label>Логін<input name="username" autocomplete="username" required></label>
+			<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+			<p id="auth-error" class="error" hidden></p>
+			<button class="btn-login" name="action" value="login">Увійти</button>
+			<button class="btn-register" name="action" value="register">Зареєструватися</button>
+			<button class="btn-cancel" type="button" data-close>Скасувати</button>
+		</form>
+	</dialog>
+	<dialog id="player-dialog">
+		<button class="btn-close" type="button" data-close>Закрити</button>
+		<div id="player"></div>
+	</dialog>
+	<script type="module" src="/js/index.js"></script>
+</body>
+</html>
